@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Page not found</title>
+<h1>Page not found</h1>
+<p id="moved"></p>
+<script>
+// Only the former SIDWave page is forwarded; every other address stays a plain "not found".
+if (/^\/sidwave(\/|$)/.test(location.pathname)) {
+  const to = "https://chrisgleissner.github.io" + location.pathname.replace(/^\/sidwave/, "/sidsource").replace("sidwave-users-guide.pdf", "sidsource-users-guide.pdf") + location.search + location.hash;
+  document.getElementById("moved").textContent = "SIDWave is now SIDSource. Forwarding to " + to;
+  location.replace(to);
+}
+</script>
+</html>
